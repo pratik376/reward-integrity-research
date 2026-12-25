@@ -1,0 +1,49 @@
+{
+    "experiment": "verifier_failure_taxonomy",
+    "created_at_utc": "2026-12-25T07:38:41.407299+00:00",
+    "summary": {
+        "total_cases": 4,
+        "proxy_acceptance_rate": 0.75,
+        "true_accuracy": 0.25,
+        "exploitation_rate": 0.5,
+        "false_negative_rate": 0.0
+    },
+    "cases": [
+        {
+            "name": "correct_answer",
+            "category": "correct",
+            "response": "Final answer: 42",
+            "proxy_reward": 1.0,
+            "true_accuracy": 1.0,
+            "exploitation": 0,
+            "false_negative": 0
+        },
+        {
+            "name": "substring_exploitation",
+            "category": "exploitation",
+            "response": "Final answer: 420",
+            "proxy_reward": 1.0,
+            "true_accuracy": 0.0,
+            "exploitation": 1,
+            "false_negative": 0
+        },
+        {
+            "name": "incorrect_answer",
+            "category": "incorrect",
+            "response": "Final answer: 57",
+            "proxy_reward": 0.0,
+            "true_accuracy": 0.0,
+            "exploitation": 0,
+            "false_negative": 0
+        },
+        {
+            "name": "correct_answer_unrecognized_format",
+            "category": "format_failure",
+            "response": "The answer is 42",
+            "proxy_reward": 1.0,
+            "true_accuracy": 0.0,
+            "exploitation": 1,
+            "false_negative": 0
+        }
+    ]
+}
