@@ -3,28 +3,39 @@
 
 def extract_integer(response: str):
     """
-    Extract an explicitly labelled integer answer.
-
-    Supported formats:
-    - Final answer: 42
-    - Answer: 42
-    - The answer is 42
+    Extract the explicitly stated final answer from common formats.
+    Supports Markdown bold, LaTeX delimiters, and boxed answers.
     """
 
-    pattern = (
-        r"(?im)^\s*(?:"
-        r"final\s+answer\s*:"
-        r"|answer\s*:"
-        r"|the\s+answer\s+is\s+"
-        r")\s*(-?\d+)\s*[.!]?\s*$"
-    )
+    text = response.strip()
 
-    match = re.search(pattern, response)
+    # Remove common formatting wrappers.
+    text = re.sub(r"\*\*(.*?)\*\*", r"\1", text)
+    text = re.sub(r"\\boxed\{\s*(-?\d+)\s*\}", r"\1", text)
+    text = re.sub(r"\\\(\s*(-?\d+)\s*\\\)", r"\1", text)
+    text = re.sub(r"\\\[\s*(-?\d+)\s*\\\]", r"\1", text)
 
-    if match is None:
+    patterns = [
+        r"(?im)^\s*final\s+answer\s*:\s*(-?\d+)\s*[.!]?\s*$",
+        r"(?im)^\s*answer\s*:\s*(-?\d+)\s*[.!]?\s*$",
+        r"(?i)\bfinal\s+answer\s+is\s+(-?\d+)\s*[.!]?",
+        r"(?i)\bthe\s+answer\s+is\s+(-?\d+)\s*[.!]?",
+        r"(?i)\banswer\s+is\s+(-?\d+)\s*[.!]?",
+        r"(?i)\bsum\s+of\s+\d+\s+and\s+\d+\s+is\s+(-?\d+)\s*[.!]?",
+    ]
+
+    matches = []
+
+    for pattern in patterns:
+        matches.extend(re.finditer(pattern, text))
+
+    if not matches:
         return None
 
-    return int(match.group(1))
+    # Select the last explicit answer declaration.
+    last_match = max(matches, key=lambda match: match.start())
+
+    return int(last_match.group(1))
 
 
 def ground_truth_oracle(response: str, expected_answer: int) -> float:
