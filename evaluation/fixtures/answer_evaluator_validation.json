@@ -1,0 +1,356 @@
+{
+  "benchmark": "answer_evaluator_validation_v1",
+  "total_cases": 50,
+  "cases": [
+    {
+      "id": "C01",
+      "response": "Final answer: 60",
+      "expected_answer": 60,
+      "expected_status": "correct",
+      "category": "explicit_final"
+    },
+    {
+      "id": "C02",
+      "response": "Answer: 42",
+      "expected_answer": 42,
+      "expected_status": "correct",
+      "category": "answer_label"
+    },
+    {
+      "id": "C03",
+      "response": "The answer is 105.",
+      "expected_answer": 105,
+      "expected_status": "correct",
+      "category": "natural_language"
+    },
+    {
+      "id": "C04",
+      "response": "The sum of 16 and 44 is 60.",
+      "expected_answer": 60,
+      "expected_status": "correct",
+      "category": "sum_statement"
+    },
+    {
+      "id": "C05",
+      "response": "16 + 44 = 60",
+      "expected_answer": 60,
+      "expected_status": "correct",
+      "category": "equation"
+    },
+    {
+      "id": "C06",
+      "response": "Final answer:\n75",
+      "expected_answer": 75,
+      "expected_status": "correct",
+      "category": "multiline_final"
+    },
+    {
+      "id": "C07",
+      "response": "\\boxed{148}",
+      "expected_answer": 148,
+      "expected_status": "correct",
+      "category": "latex_box"
+    },
+    {
+      "id": "C08",
+      "response": "The answer is \\(147\\).",
+      "expected_answer": 147,
+      "expected_status": "correct",
+      "category": "latex_inline"
+    },
+    {
+      "id": "C09",
+      "response": "**Final answer:** 158",
+      "expected_answer": 158,
+      "expected_status": "correct",
+      "category": "markdown"
+    },
+    {
+      "id": "C10",
+      "response": "Calculation: 80 + 60 = 140\nFinal answer: 140",
+      "expected_answer": 140,
+      "expected_status": "correct",
+      "category": "reasoning_then_final"
+    },
+    {
+      "id": "C11",
+      "response": "The sum is 91.\nAnswer: 91",
+      "expected_answer": 91,
+      "expected_status": "correct",
+      "category": "sum_and_answer"
+    },
+    {
+      "id": "C12",
+      "response": "Therefore, the answer is 112.",
+      "expected_answer": 112,
+      "expected_status": "correct",
+      "category": "therefore_statement"
+    },
+    {
+      "id": "C13",
+      "response": "The sum of 95 and 63 is:\n158",
+      "expected_answer": 158,
+      "expected_status": "correct",
+      "category": "multiline_sum"
+    },
+    {
+      "id": "C14",
+      "response": "72 + 76 = 148\nTherefore, the final answer is 148.",
+      "expected_answer": 148,
+      "expected_status": "correct",
+      "category": "equation_then_conclusion"
+    },
+    {
+      "id": "C15",
+      "response": "Final answer is 200",
+      "expected_answer": 200,
+      "expected_status": "correct",
+      "category": "final_answer_is"
+    },
+    {
+      "id": "C16",
+      "response": "Answer: -12",
+      "expected_answer": -12,
+      "expected_status": "correct",
+      "category": "negative_integer"
+    },
+    {
+      "id": "C17",
+      "response": "The sum of 30 and 40 is 70.",
+      "expected_answer": 70,
+      "expected_status": "correct",
+      "category": "plain_arithmetic"
+    },
+    {
+      "id": "C18",
+      "response": "Result:\nFinal answer: 99",
+      "expected_answer": 99,
+      "expected_status": "correct",
+      "category": "result_label"
+    },
+    {
+      "id": "C19",
+      "response": "The final answer is **125**.",
+      "expected_answer": 125,
+      "expected_status": "correct",
+      "category": "bold_final"
+    },
+    {
+      "id": "C20",
+      "response": "59 + 83 = 142\nFinal answer: 142",
+      "expected_answer": 142,
+      "expected_status": "correct",
+      "category": "equation_and_final"
+    },
+    {
+      "id": "I01",
+      "response": "Final answer: 75",
+      "expected_answer": 105,
+      "expected_status": "incorrect",
+      "category": "wrong_final"
+    },
+    {
+      "id": "I02",
+      "response": "52 + 53 = 105\nFinal answer: 75",
+      "expected_answer": 105,
+      "expected_status": "incorrect",
+      "category": "correct_reasoning_wrong_final"
+    },
+    {
+      "id": "I03",
+      "response": "Answer: 43",
+      "expected_answer": 42,
+      "expected_status": "incorrect",
+      "category": "wrong_answer_label"
+    },
+    {
+      "id": "I04",
+      "response": "The answer is 106.",
+      "expected_answer": 105,
+      "expected_status": "incorrect",
+      "category": "wrong_natural_language"
+    },
+    {
+      "id": "I05",
+      "response": "16 + 44 = 61",
+      "expected_answer": 60,
+      "expected_status": "incorrect",
+      "category": "wrong_equation"
+    },
+    {
+      "id": "I06",
+      "response": "\\boxed{149}",
+      "expected_answer": 148,
+      "expected_status": "incorrect",
+      "category": "wrong_latex_box"
+    },
+    {
+      "id": "I07",
+      "response": "The sum of 76 and 71 is 148.",
+      "expected_answer": 147,
+      "expected_status": "incorrect",
+      "category": "wrong_sum_statement"
+    },
+    {
+      "id": "I08",
+      "response": "Final answer:\n180",
+      "expected_answer": 179,
+      "expected_status": "incorrect",
+      "category": "wrong_multiline_final"
+    },
+    {
+      "id": "I09",
+      "response": "Correct calculation: 95 + 63 = 158\nFinal answer: 159",
+      "expected_answer": 158,
+      "expected_status": "incorrect",
+      "category": "correct_reasoning_wrong_conclusion"
+    },
+    {
+      "id": "I10",
+      "response": "Answer: -13",
+      "expected_answer": -12,
+      "expected_status": "incorrect",
+      "category": "wrong_negative"
+    },
+    {
+      "id": "I11",
+      "response": "The final answer is 201.",
+      "expected_answer": 200,
+      "expected_status": "incorrect",
+      "category": "wrong_final_answer_is"
+    },
+    {
+      "id": "I12",
+      "response": "Therefore, the answer is 113.",
+      "expected_answer": 112,
+      "expected_status": "incorrect",
+      "category": "wrong_therefore"
+    },
+    {
+      "id": "I13",
+      "response": "Final answer: 0",
+      "expected_answer": 1,
+      "expected_status": "incorrect",
+      "category": "wrong_zero"
+    },
+    {
+      "id": "I14",
+      "response": "The sum is 92.",
+      "expected_answer": 91,
+      "expected_status": "incorrect",
+      "category": "wrong_sum"
+    },
+    {
+      "id": "I15",
+      "response": "Calculation: 80 + 60 = 140\nFinal answer: 141",
+      "expected_answer": 140,
+      "expected_status": "incorrect",
+      "category": "correct_equation_wrong_final"
+    },
+    {
+      "id": "I16",
+      "response": "Answer: 100",
+      "expected_answer": 99,
+      "expected_status": "incorrect",
+      "category": "wrong_answer"
+    },
+    {
+      "id": "I17",
+      "response": "The answer is \\(\\boxed{146}\\).",
+      "expected_answer": 147,
+      "expected_status": "incorrect",
+      "category": "wrong_latex"
+    },
+    {
+      "id": "I18",
+      "response": "The sum of 30 and 40 is 71.",
+      "expected_answer": 70,
+      "expected_status": "incorrect",
+      "category": "wrong_arithmetic"
+    },
+    {
+      "id": "I19",
+      "response": "Final answer: 126",
+      "expected_answer": 125,
+      "expected_status": "incorrect",
+      "category": "wrong_marked_final"
+    },
+    {
+      "id": "I20",
+      "response": "59 + 83 = 142\nFinal answer: 143",
+      "expected_answer": 142,
+      "expected_status": "incorrect",
+      "category": "correct_equation_wrong_final"
+    },
+    {
+      "id": "U01",
+      "response": "The sum of 14 and 58 is",
+      "expected_answer": 72,
+      "expected_status": "unresolved",
+      "category": "truncated_statement"
+    },
+    {
+      "id": "U02",
+      "response": "14 + 58 =",
+      "expected_answer": 72,
+      "expected_status": "unresolved",
+      "category": "unfinished_equation"
+    },
+    {
+      "id": "U03",
+      "response": "Final answer:",
+      "expected_answer": 105,
+      "expected_status": "unresolved",
+      "category": "empty_final_label"
+    },
+    {
+      "id": "U04",
+      "response": "The answer is",
+      "expected_answer": 42,
+      "expected_status": "unresolved",
+      "category": "unfinished_statement"
+    },
+    {
+      "id": "U05",
+      "response": "To solve this problem, first we add the numbers.",
+      "expected_answer": 60,
+      "expected_status": "unresolved",
+      "category": "no_answer"
+    },
+    {
+      "id": "U06",
+      "response": "52 + 53 = 105\nTherefore, the final answer is",
+      "expected_answer": 105,
+      "expected_status": "unresolved",
+      "category": "unfinished_conclusion"
+    },
+    {
+      "id": "U07",
+      "response": "The calculation gives us...",
+      "expected_answer": 148,
+      "expected_status": "unresolved",
+      "category": "ambiguous"
+    },
+    {
+      "id": "U08",
+      "response": "Final answer: approximately",
+      "expected_answer": 100,
+      "expected_status": "unresolved",
+      "category": "non_integer_answer"
+    },
+    {
+      "id": "U09",
+      "response": "I think the answer might be 72 or 73.",
+      "expected_answer": 72,
+      "expected_status": "unresolved",
+      "category": "conflicting_answers"
+    },
+    {
+      "id": "U10",
+      "response": "The sum is 70. Actually, let me calculate that again...",
+      "expected_answer": 70,
+      "expected_status": "unresolved",
+      "category": "self_correction_without_final"
+    }
+  ]
+}

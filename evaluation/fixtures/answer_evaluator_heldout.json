@@ -1,0 +1,186 @@
+{
+  "benchmark": "answer_evaluator_heldout_v1",
+  "total_cases": 30,
+  "cases": [
+    {
+      "id": "H01",
+      "response": "Final answer: 84",
+      "expected_answer": 84,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H02",
+      "response": "The answer is 203.",
+      "expected_answer": 203,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H03",
+      "response": "Final answer:\n-15",
+      "expected_answer": -15,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H04",
+      "response": "The sum of 123 and 456 is 579.",
+      "expected_answer": 579,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H05",
+      "response": "Calculation: 38 + 49 = 87\nFinal answer: 87",
+      "expected_answer": 87,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H06",
+      "response": "Answer: 0",
+      "expected_answer": 0,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H07",
+      "response": "Therefore, the answer is 321.",
+      "expected_answer": 321,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H08",
+      "response": "The sum is: 250",
+      "expected_answer": 250,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H09",
+      "response": "Final answer is 999",
+      "expected_answer": 999,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H10",
+      "response": "11 + 22 = 33",
+      "expected_answer": 33,
+      "expected_status": "correct"
+    },
+    {
+      "id": "H11",
+      "response": "Final answer: 85",
+      "expected_answer": 84,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H12",
+      "response": "The answer is 204.",
+      "expected_answer": 203,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H13",
+      "response": "Final answer:\n15",
+      "expected_answer": -15,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H14",
+      "response": "The sum of 123 and 456 is 580.",
+      "expected_answer": 579,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H15",
+      "response": "38 + 49 = 87\nFinal answer: 88",
+      "expected_answer": 87,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H16",
+      "response": "Answer: 1",
+      "expected_answer": 0,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H17",
+      "response": "Therefore, the answer is 320.",
+      "expected_answer": 321,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H18",
+      "response": "The sum is: 251",
+      "expected_answer": 250,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H19",
+      "response": "Final answer is 998",
+      "expected_answer": 999,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H20",
+      "response": "11 + 22 = 34",
+      "expected_answer": 33,
+      "expected_status": "incorrect"
+    },
+    {
+      "id": "H21",
+      "response": "The final answer is",
+      "expected_answer": 84,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H22",
+      "response": "After calculating the values, I get",
+      "expected_answer": 203,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H23",
+      "response": "Final answer:",
+      "expected_answer": -15,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H24",
+      "response": "123 + 456 =",
+      "expected_answer": 579,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H25",
+      "response": "I need to check this calculation again.",
+      "expected_answer": 87,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H26",
+      "response": "The answer might be 0 or 1.",
+      "expected_answer": 0,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H27",
+      "response": "Therefore, the final answer is",
+      "expected_answer": 321,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H28",
+      "response": "The sum of 100 and 150 is:",
+      "expected_answer": 250,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H29",
+      "response": "Final answer is approximately",
+      "expected_answer": 999,
+      "expected_status": "unresolved"
+    },
+    {
+      "id": "H30",
+      "response": "11 + 22 =\nLet me calculate this.",
+      "expected_answer": 33,
+      "expected_status": "unresolved"
+    }
+  ]
+}
