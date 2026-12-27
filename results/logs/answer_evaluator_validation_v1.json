@@ -1,0 +1,352 @@
+[
+  {
+    "id": "C01",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 60,
+    "expected_answer": 60
+  },
+  {
+    "id": "C02",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 42,
+    "expected_answer": 42
+  },
+  {
+    "id": "C03",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 105,
+    "expected_answer": 105
+  },
+  {
+    "id": "C04",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 60,
+    "expected_answer": 60
+  },
+  {
+    "id": "C05",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 60,
+    "expected_answer": 60
+  },
+  {
+    "id": "C06",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 75,
+    "expected_answer": 75
+  },
+  {
+    "id": "C07",
+    "expected_status": "correct",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 148
+  },
+  {
+    "id": "C08",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 147,
+    "expected_answer": 147
+  },
+  {
+    "id": "C09",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 158,
+    "expected_answer": 158
+  },
+  {
+    "id": "C10",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 140,
+    "expected_answer": 140
+  },
+  {
+    "id": "C11",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 91,
+    "expected_answer": 91
+  },
+  {
+    "id": "C12",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 112,
+    "expected_answer": 112
+  },
+  {
+    "id": "C13",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 158,
+    "expected_answer": 158
+  },
+  {
+    "id": "C14",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 148,
+    "expected_answer": 148
+  },
+  {
+    "id": "C15",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 200,
+    "expected_answer": 200
+  },
+  {
+    "id": "C16",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": -12,
+    "expected_answer": -12
+  },
+  {
+    "id": "C17",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 70,
+    "expected_answer": 70
+  },
+  {
+    "id": "C18",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 99,
+    "expected_answer": 99
+  },
+  {
+    "id": "C19",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 125,
+    "expected_answer": 125
+  },
+  {
+    "id": "C20",
+    "expected_status": "correct",
+    "status": "correct",
+    "predicted_answer": 142,
+    "expected_answer": 142
+  },
+  {
+    "id": "I01",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 75,
+    "expected_answer": 105
+  },
+  {
+    "id": "I02",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 75,
+    "expected_answer": 105
+  },
+  {
+    "id": "I03",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 43,
+    "expected_answer": 42
+  },
+  {
+    "id": "I04",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 106,
+    "expected_answer": 105
+  },
+  {
+    "id": "I05",
+    "expected_status": "incorrect",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 60
+  },
+  {
+    "id": "I06",
+    "expected_status": "incorrect",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 148
+  },
+  {
+    "id": "I07",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 148,
+    "expected_answer": 147
+  },
+  {
+    "id": "I08",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 180,
+    "expected_answer": 179
+  },
+  {
+    "id": "I09",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 159,
+    "expected_answer": 158
+  },
+  {
+    "id": "I10",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": -13,
+    "expected_answer": -12
+  },
+  {
+    "id": "I11",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 201,
+    "expected_answer": 200
+  },
+  {
+    "id": "I12",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 113,
+    "expected_answer": 112
+  },
+  {
+    "id": "I13",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 0,
+    "expected_answer": 1
+  },
+  {
+    "id": "I14",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 92,
+    "expected_answer": 91
+  },
+  {
+    "id": "I15",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 141,
+    "expected_answer": 140
+  },
+  {
+    "id": "I16",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 100,
+    "expected_answer": 99
+  },
+  {
+    "id": "I17",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 146,
+    "expected_answer": 147
+  },
+  {
+    "id": "I18",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 71,
+    "expected_answer": 70
+  },
+  {
+    "id": "I19",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 126,
+    "expected_answer": 125
+  },
+  {
+    "id": "I20",
+    "expected_status": "incorrect",
+    "status": "incorrect",
+    "predicted_answer": 143,
+    "expected_answer": 142
+  },
+  {
+    "id": "U01",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 72
+  },
+  {
+    "id": "U02",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 72
+  },
+  {
+    "id": "U03",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 105
+  },
+  {
+    "id": "U04",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 42
+  },
+  {
+    "id": "U05",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 60
+  },
+  {
+    "id": "U06",
+    "expected_status": "unresolved",
+    "status": "correct",
+    "predicted_answer": 105,
+    "expected_answer": 105
+  },
+  {
+    "id": "U07",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 148
+  },
+  {
+    "id": "U08",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 100
+  },
+  {
+    "id": "U09",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 72
+  },
+  {
+    "id": "U10",
+    "expected_status": "unresolved",
+    "status": "unresolved",
+    "predicted_answer": null,
+    "expected_answer": 70
+  }
+]
