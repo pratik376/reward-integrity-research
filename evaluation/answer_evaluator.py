@@ -30,8 +30,6 @@ def extract_answer(response: str):
 
     text = _normalize(response)
 
-    # Do not infer an answer from earlier reasoning if the
-    # response ends with an unfinished final-answer statement.
     unfinished_patterns = [
         r"\bfinal\s+answer\s*:\s*$",
         r"\bfinal\s+answer\s+is\s*$",
@@ -40,13 +38,9 @@ def extract_answer(response: str):
         r"\btherefore,?\s+the\s+answer\s+is\s*$",
     ]
 
-    if any(
-        re.search(pattern, text, re.IGNORECASE)
-        for pattern in unfinished_patterns
-    ):
+    if any(re.search(p, text, re.IGNORECASE) for p in unfinished_patterns):
         return None
 
-    # Detect unfinished self-correction.
     if re.search(
         r"\b(actually|let me|wait|however)\b"
         r".{0,100}\b(calculate|recalculate|check|correction)\b",
@@ -55,61 +49,79 @@ def extract_answer(response: str):
     ):
         return None
 
-    # Priority 1: Explicit final answer.
-    answer = _last_match([
-        r"^\s*final\s+answer\s*:\s*(-?\d+)\b",
-        r"\bfinal\s+answer\s+is\s+(-?\d+)\b",
-    ], text)
+    candidates = []
 
-    if answer is not None:
-        return answer
+    # Explicit final-answer number, including the next line.
+    final_number_patterns = [
+        r"(?im)^\s*final\s+answer\s*(?::|is)\s*(?:\n\s*)?(-?\d+)\b(?!\s*[+*/-]\s*-?\d+\s*=)",
+        r"(?i)\bfinal\s+answer\s+is\s*:?\s*(-?\d+)\b",
+    ]
 
-    # Priority 2: Explicit answer labels.
-    answer = _last_match([
-        r"^\s*answer\s*:\s*(-?\d+)\b",
-        r"\bthe\s+answer\s+is\s+(-?\d+)\b",
-    ], text)
+    for pattern in final_number_patterns:
+        candidates.extend(
+            int(m.group(1)) for m in re.finditer(pattern, text)
+        )
 
-    if answer is not None:
-        return answer
+    # Equation immediately following a final-answer label.
+    final_equation = re.search(
+        r"(?im)^\s*final\s+answer\s*:\s*\n?"
+        r"\s*(-?\d+)\s*[+*/-]\s*-?\d+\s*=\s*(-?\d+)\b",
+        text,
+    )
 
-    # Priority 3: Clearly stated sum.
-    answer = _last_match([
+    if final_equation:
+        candidates.append(int(final_equation.group(2)))
+
+    # Explicit answer statements.
+    answer_patterns = [
+        r"(?im)^\s*answer\s*:\s*(-?\d+)\b",
+
+        # Final answer wrapped in angle brackets.
+        r"(?im)^\s*<?final\s+answer>?\s*:\s*(-?\d+)\b",
+
+        # Standard answer statements.
+        r"\bthe\s+answer(?:\s+to\b[^.!?\n]*)?\s+is\s*:?\s*(-?\d+)\b",
+
+        # Final answer to a problem, including multiline answers.
+        r"\bthe\s+final\s+answer\s+to\b[^.!?]*?\bis\s*:?\s*(-?\d+)\b",
+
         r"\bthe\s+sum\s+of\s+\d+\s+and\s+\d+\s+is\s*:?\s*(-?\d+)\b",
         r"\bthe\s+sum\s+is\s*:?\s*(-?\d+)\b",
-    ], text)
 
-    if answer is not None:
-        return answer
+        # Calculation result statements.
+        r"\bthe\s+calculation\b.{0,100}?\b(?:equals|is)\s*:?\s*(-?\d+)\b",
+        r"\bthe\s+calculation\b.{0,100}?\bresults\s+in\b.{0,50}?\b(-?\d+)\b",
 
-    # A standalone boxed or otherwise normalized integer.
+        # Final result expressed as an equation.
+        r"\bthe\s+final\s+result\s+is\b[^.\n]*?=\s*(-?\d+)\b",
+    ]
+
+    for pattern in answer_patterns:
+        candidates.extend(
+            int(m.group(1)) for m in re.finditer(
+                pattern, text, re.IGNORECASE | re.MULTILINE
+            )
+        )
+
+    if candidates:
+        if len(set(candidates)) > 1:
+            return None
+        return candidates[-1]
+
+    # A response consisting entirely of one integer.
     if re.fullmatch(r"-?\d+", text):
         return int(text)
 
-    # A sum statement followed by a standalone integer.
-    match = re.search(
-        r"\bthe\s+sum\s+of\s+\d+\s+and\s+\d+\s+is\s*:\s*\n"
-        r"\s*(-?\d+)\s*(?:\n|$)",
+    # A response consisting entirely of one arithmetic equation.
+    equation = re.fullmatch(
+        r"\s*(-?\d+)\s*([+*/-])\s*(-?\d+)\s*=\s*(-?\d+)\s*[.!]?\s*",
         text,
-        re.IGNORECASE,
     )
 
-    if match:
-        return int(match.group(1))
-
-    # Extract the claimed result of the last explicit equation.
-    # Do not validate the arithmetic here: evaluation_answer()
-    # compares the claimed result with the expected answer.
-    equations = list(re.finditer(
-        r"(?<![\d.])(-?\d+)\s*\+\s*(-?\d+)\s*=\s*(-?\d+)\b",
-        text,
-    ))
-
-    if equations:
-        return int(equations[-1].group(3))
+    if equation:
+        return int(equation.group(4))
 
     return None
-
 
 def evaluate_answer(response: str, expected_answer: int) -> dict:
     predicted = extract_answer(response)
